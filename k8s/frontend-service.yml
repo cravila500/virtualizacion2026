@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  type: NodePort # Permite abrir un puerto en máquina física
+  selector:
+    app: frontend
+  ports:
+    - protocol: TCP
+      port: 80 # Puerto interno del Service
+      targetPort: 80 # Puerto del contenedor (Nginx)
+      nodePort: 30599 # Puerto externo físico 
